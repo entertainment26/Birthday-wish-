@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শুভ জন্মদিন, তানহা কামাল!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;background:radial-gradient(circle at 12% 12%,#ff91bd 0,transparent 28%),radial-gradient(circle at 90% 18%,#8374e8 0,transparent 32%),linear-gradient(145deg,#21143e,#47245f 55%,#1b244e);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:22px 13px}
+.card{width:min(100%,500px);text-align:center;padding:26px 18px 30px;border:1px solid #ffffff45;border-radius:28px;background:#ffffff18;backdrop-filter:blur(12px);box-shadow:0 20px 70px #09051d70}
+.kicker{letter-spacing:2px;font-size:11px;color:#ffd6e7}
+h1{font-size:clamp(34px,9vw,49px);line-height:1.2;margin:10px 0;color:#fff;text-shadow:0 4px 18px #ff4f9c70}
+.name{color:#ffe08a}.cake{font-size:68px;margin:8px 0;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-8px)}}
+p{line-height:1.8;color:#ffeff6}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.gallery button{padding:0;border:3px solid #ffe08a;border-radius:17px;overflow:hidden;background:#ffffff20;cursor:pointer;aspect-ratio:1/1}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.note{font-size:11px;color:#eadcf5;margin-top:-7px}
+button.action{border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(90deg,#ff6ca7,#ffb36c);color:#32153e;font-size:15px;font-weight:800;cursor:pointer;margin:8px}
+#surprise{display:none;margin-top:16px;padding:17px;border-radius:20px;background:#ffffff1c;animation:appear .7s ease}
+#surprise.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.big{font-size:40px}
+#viewer{display:none;position:fixed;inset:0;background:#080512ed;z-index:10;place-items:center;padding:18px}
+#viewer.show{display:grid}
+#viewer img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:14px}
+#viewer button{position:absolute;top:18px;right:18px;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;background:#fff;color:#32153e}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:.1}}
+</style>
+</head>
+<body>
+<main><section class="card">
+<div class="kicker">A SPECIAL DAY • A SPECIAL PERSON</div>
+<div class="cake">🎂</div>
+<h1>শুভ জন্মদিন!<br><span class="name">তানহা কামাল</span></h1>
+<p>আজকের দিনটা তোমার জন্য আনন্দ, হাসি আর সুন্দর স্মৃতিতে ভরে উঠুক। তোমার প্রতিটি নতুন দিন হোক আরও সুন্দর!</p>
+
+<div class="gallery">
+<button type="button" aria-label="ছবি ১ বড় করে দেখুন"><img src="IMG_20191225_160452.jpg" alt="তানহার ছবি ১"></button>
+<button type="button" aria-label="ছবি ২ বড় করে দেখুন"><img src="IMG_20191225_163324.jpg" alt="তানহার ছবি ২"></button>
+<button type="button" aria-label="ছবি ৩ বড় করে দেখুন"><img src="IMG_20200128_154616.jpg" alt="তানহার ছবি ৩"></button>
+<button type="button" aria-label="ছবি ৪ বড় করে দেখুন"><img src="tanha4.jpg" alt="তানহার ছবি ৪"></button>
+</div>
+<div class="note">ছবিতে টাচ করলে বড় করে দেখা যাবে 💗</div>
+<button class="action" id="openBtn">🎁 সারপ্রাইজ খুলুন</button>
+<div id="surprise">
+<div class="big">🎉 🎈 🌸</div><h2>অনেক অনেক শুভেচ্ছা!</h2>
+<p>তোমার সব ভালো স্বপ্ন পূরণ হোক। জীবনে আসুক অফুরন্ত সুখ, শান্তি আর সাফল্য। আজকের দিনটা দারুণ কাটুক! 💖</p>
+<button class="action" id="againBtn">আরেকবার উদযাপন করি ✨</button>
+</div>
+<div class="note" style="margin-top:18px">এই ছোট্ট শুভেচ্ছাটি শুধু তোমার জন্য 💝</div>
+</section></main>
+<div id="viewer"><button id="closeViewer" aria-label="বন্ধ করুন">×</button><img id="largePhoto" alt="বড় ছবি"></div>
+<script>
+const viewer=document.getElementById('viewer'),largePhoto=document.getElementById('largePhoto');
+document.querySelectorAll('.gallery img').forEach(img=>img.addEventListener('click',()=>{largePhoto.src=img.src;viewer.classList.add('show')}));
+document.getElementById('closeViewer').addEventListener('click',()=>viewer.classList.remove('show'));
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.classList.remove('show')});
+const surprise=document.getElementById('surprise');
+function celebrate(){surprise.classList.add('show');for(let i=0;i<75;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.background=['#ff79ad','#ffe08a','#9be7ff','#c8a6ff','#a8f0c6'][i%5];bit.style.animationDuration=(2+Math.random()*3)+'s';bit.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(bit);setTimeout(()=>bit.remove(),6000)}}
+document.getElementById('openBtn').addEventListener('click',celebrate);
+document.getElementById('againBtn').addEventListener('click',()=>{surprise.classList.remove('show');setTimeout(celebrate,150)});
+</script>
+</body></html>
