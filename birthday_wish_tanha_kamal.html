@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>শুভ জন্মদিন, তানহা কামাল!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#ff8fbd 0,transparent 28%),radial-gradient(circle at 85% 20%,#7969db 0,transparent 32%),linear-gradient(145deg,#21143e,#47245f 55%,#1b244e);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:24px 14px}.card{width:min(100%,470px);text-align:center;padding:28px 20px 32px;border:1px solid #ffffff45;border-radius:28px;background:#ffffff17;backdrop-filter:blur(12px);box-shadow:0 20px 70px #09051d70}
+.kicker{letter-spacing:2px;font-size:11px;color:#ffd6e7}h1{font-size:clamp(34px,9vw,50px);line-height:1.2;margin:12px 0;color:#fff;text-shadow:0 4px 18px #ff4f9c70}.name{color:#ffe08a}.cake{font-size:72px;margin:8px 0;animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-8px)}}
+p{line-height:1.8;color:#ffeff6}.photo-wrap{display:none;margin:14px auto 10px}.photo-wrap.show{display:block}.photo-wrap img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #ffe08a;box-shadow:0 8px 28px #160a3c88}
+button,.file-label{display:inline-block;border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(90deg,#ff6ca7,#ffb36c);color:#32153e;font-size:15px;font-weight:800;cursor:pointer;margin:7px}.file-label{background:#fff;color:#5b3474;font-size:13px}input[type=file]{display:none}
+#surprise{display:none;margin-top:16px;padding:17px;border-radius:20px;background:#ffffff1c;animation:appear .7s ease}#surprise.show{display:block}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.big{font-size:40px}.small{font-size:12px;color:#e8d8ff;margin-top:18px}.hint{font-size:11px;color:#eadcf5;margin:8px 0 0}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards;z-index:5}@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:.1}}
+</style>
+</head>
+<body><main><section class="card">
+<div class="kicker">A SPECIAL DAY • A SPECIAL PERSON</div>
+<div class="cake">🎂</div>
+<h1>শুভ জন্মদিন!<br><span class="name">তানহা কামাল</span></h1>
+<div class="photo-wrap" id="photoWrap"><img id="photoPreview" alt="তানহা কামালের ছবি"></div>
+<p>আজকের দিনটা তোমার জন্য আনন্দ, হাসি আর সুন্দর স্মৃতিতে ভরে উঠুক। তোমার প্রতিটি নতুন দিন হোক আরও সুন্দর!</p>
+<label class="file-label" for="photoPicker">📷 নিজের ছবি যোগ করুন</label>
+<input id="photoPicker" type="file" accept="image/*">
+<p class="hint">ছবি বেছে নিলে এই ডিভাইসে প্রিভিউ দেখা যাবে। অনলাইন লিংকে ছবিটি দেখাতে ছবিটিও ওয়েবসাইটে আপলোড করতে হবে।</p>
+<button id="openBtn">🎁 সারপ্রাইজ খুলুন</button>
+<div id="surprise"><div class="big">🎉 🎈 🌸</div><h2>অনেক অনেক শুভেচ্ছা!</h2>
+<p>তোমার সব ভালো স্বপ্ন পূরণ হোক। জীবনে আসুক অফুরন্ত সুখ, শান্তি আর সাফল্য। আজকের দিনটা দারুণ কাটুক! 💖</p>
+<button id="againBtn">আরেকবার উদযাপন করি ✨</button></div>
+<div class="small">এই ছোট্ট শুভেচ্ছাটি শুধু তোমার জন্য 💝</div>
+</section></main>
+<script>
+const surprise=document.getElementById('surprise');
+function celebrate(){surprise.classList.add('show');for(let i=0;i<75;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.background=['#ff79ad','#ffe08a','#9be7ff','#c8a6ff','#a8f0c6'][i%5];bit.style.animationDuration=(2+Math.random()*3)+'s';bit.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(bit);setTimeout(()=>bit.remove(),6000)}}
+document.getElementById('openBtn').addEventListener('click',celebrate);
+document.getElementById('againBtn').addEventListener('click',()=>{surprise.classList.remove('show');setTimeout(celebrate,150)});
+document.getElementById('photoPicker').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);document.getElementById('photoPreview').src=url;document.getElementById('photoWrap').classList.add('show')});
+</script></body></html>
